@@ -25,7 +25,12 @@ env:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    # The nuget.org Trusted Publishing policy names this environment, so the job must keep it.
     environment: nuget
+    permissions:
+      contents: read
+      # Required for NuGet Trusted Publishing: lets the job request a GitHub OIDC token.
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -82,11 +87,23 @@ jobs:
           -p:SymbolPackageFormat=snupkg
           -m:1
 
+      # Trusted Publishing: GitHub issues an OIDC token for this workflow run, and nuget.org exchanges it for a
+      # short-lived (1 hour) API key. The nuget.org policy must name this repository, this workflow file
+      # (publish-nuget.yml) and the nuget environment. No long-lived API key is stored in the repository.
+      - name: NuGet login (OIDC, Trusted Publishing)
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: ghaith100994
+
       - name: Push to NuGet
+        env:
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
         run: |
+          set -euo pipefail
           for pkg in ./artifacts/*.nupkg; do
             dotnet nuget push "$pkg" \
-              --api-key "${{ secrets.NUGET_API_KEY }}" \
+              --api-key "$NUGET_API_KEY" \
               --source "$NUGET_FEED" \
               --skip-duplicate
           done
