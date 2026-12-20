@@ -14,7 +14,9 @@ concurrency:
   group: publish-nuget-${{ github.ref }}
   cancel-in-progress: false
 env:
-  DOTNET_VERSION: '10.0.x'
+  DOTNET_VERSION: |
+    10.0.x
+    11.0.x
   CONFIGURATION: Release
   NUGET_FEED: https://api.nuget.org/v3/index.json
   DOTNET_NOLOGO: 'true'

@@ -2,7 +2,7 @@
 
 [![Build](https://img.shields.io/badge/build-pending-lightgrey)](https://github.com/your-org/KitStack.Audit/actions)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
-[![.NET 10](https://img.shields.io/badge/.NET-10.0-blue.svg)](https://dotnet.microsoft.com/)
+[![.NET 10 | 11](https://img.shields.io/badge/.NET-10.0%20%7C%2011.0-blue.svg)](https://dotnet.microsoft.com/)
 
 KitStack.Audit is a modular .NET library that provides audit-trail abstractions and pluggable implementations for capturing entity changes and persisting them to common backends (EF Core relational stores, MongoDB) plus an in-memory Fake sink for testing. It keeps abstractions small and dependency-free so application code stays decoupled from EF Core, Mongo, and messaging SDKs, and is designed to be easily extended with new capture sources and sinks.
 
@@ -13,7 +13,7 @@ KitStack.Audit is a modular .NET library that provides audit-trail abstractions 
 - ASP.NET Core integration helpers for `IServiceCollection` and health-check registration.
 - Fakes and samples that make testing and local development easy.
 - Optional, opt-in auditing per table/aggregate via attributes and settings.
-- Primary target: .NET 10.
+- Targets: .NET 10 and .NET 11.
 
 ## Features
 
